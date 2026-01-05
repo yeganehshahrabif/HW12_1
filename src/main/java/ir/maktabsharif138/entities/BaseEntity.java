@@ -16,5 +16,5 @@ public class BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = ID_COLUMN)
-    private long id;
+    private Integer id;
 }
