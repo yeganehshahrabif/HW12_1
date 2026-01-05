@@ -6,12 +6,14 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.ToString;
 
 @Entity
 @Table(name = "users")
 @Getter
 @Setter
 @NoArgsConstructor
+@ToString
 public class User extends BaseEntity{
 
     public static final String USERNAME_COLUMN = "username";
@@ -23,4 +25,8 @@ public class User extends BaseEntity{
 
     @Column(name = PASSWORD_COLUMN, nullable = false, length = 50)
     private String password;
+
+
+
+
 }
