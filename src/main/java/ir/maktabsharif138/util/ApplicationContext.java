@@ -36,24 +36,24 @@ public class ApplicationContext {
        return emf.createEntityManager();
     }
 
-//    public UserRepository getUserRepository() {
-//        if (Objects.isNull(userRepository)) {
-//            userRepository = new UserRepositoryImpl(getEntityManager());
-//        }
-//        return userRepository;
-//    }
-//
-//    public BankCardRepository getBankCardRepository() {
-//        if (Objects.isNull(bankCardRepository)) {
-//            bankCardRepository = new BankCardRepositoryImpl(getEntityManager());
-//        }
-//        return bankCardRepository;
-//    }
-//
-//    public TransactionRepository getTransactionRepository() {
-//        if (Objects.isNull(transactionRepository)) {
-//            transactionRepository = new TransactionRepositoryImpl(getEntityManager());
-//        }
-//        return transactionRepository;
-//    }
+    public UserRepository getUserRepository() {
+        if (Objects.isNull(userRepository)) {
+            userRepository = new UserRepositoryImpl(getEntityManager());
+        }
+        return userRepository;
+    }
+
+    public BankCardRepository getBankCardRepository() {
+        if (Objects.isNull(bankCardRepository)) {
+            bankCardRepository = new BankCardRepositoryImpl(getEntityManager());
+        }
+        return bankCardRepository;
+    }
+
+    public TransactionRepository getTransactionRepository() {
+        if (Objects.isNull(transactionRepository)) {
+            transactionRepository = new TransactionRepositoryImpl(getEntityManager());
+        }
+        return transactionRepository;
+    }
 }
