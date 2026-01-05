@@ -53,4 +53,15 @@ public class BankCard extends BaseEntity{
         this.expDate = expDate;
     }
 
+    public Integer getUserId() {
+        return user != null ? user.getId() : null;
+    }
+
+    public void setUserId(Integer userId) {
+        if(this.user == null) {
+            this.user = new User();
+        }
+        this.user.setId(userId);
+    }
+
 }

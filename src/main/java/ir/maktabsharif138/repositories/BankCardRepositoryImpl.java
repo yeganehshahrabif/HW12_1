@@ -2,11 +2,12 @@ package ir.maktabsharif138.repositories;
 
 import ir.maktabsharif138.entities.BankCard;
 import ir.maktabsharif138.entities.BankName;
-import ir.maktabsharif138.entities.User;
+import ir.maktabsharif138.entities.BaseEntity;
 import ir.maktabsharif138.repositories.base.AbstractCrudRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class BankCardRepositoryImpl extends AbstractCrudRepository<BankCard, Integer> implements BankCardRepository{
@@ -32,4 +33,7 @@ public class BankCardRepositoryImpl extends AbstractCrudRepository<BankCard, Int
                 .setParameter("bankName", bankName)
                 .getResultList();
     }
+
+
+
 }

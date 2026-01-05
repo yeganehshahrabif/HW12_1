@@ -11,7 +11,8 @@ public class ApplicationContext {
 
     private static ApplicationContext instance;
 
-    private EntityManagerFactory emf;
+    private final EntityManagerFactory emf;
+    private final EntityManager em;
 
     private UserRepository userRepository;
     private BankCardRepository bankCardRepository;
@@ -19,6 +20,11 @@ public class ApplicationContext {
 
     private ApplicationContext() {
         emf = Persistence.createEntityManagerFactory("default");
+        em = emf.createEntityManager();
+        userRepository = new UserRepositoryImpl(em);
+        bankCardRepository = new BankCardRepositoryImpl(em);
+        transactionRepository = new TransactionRepositoryImpl(em);
+
     }
 
     public static ApplicationContext getInstance() {
@@ -33,7 +39,7 @@ public class ApplicationContext {
     }
 
     public EntityManager getEntityManager() {
-       return emf.createEntityManager();
+       return em;
     }
 
     public UserRepository getUserRepository() {
